@@ -48,6 +48,49 @@ app.use('/api', apiRoutes);
 // Mount existing Assignment 2 routes
 app.use('/', routes);
 
+// 404 Handler for unmatched /api/* endpoints
+app.use('/api', (req, res) => {
+  res.status(404).json({
+    success: false,
+    error: `API endpoint '${req.method} ${req.originalUrl}' not found.`
+  });
+});
+
+// Centralized Error-Handling Middleware
+app.use((err, req, res, next) => {
+  console.error('Server Error:', err.message);
+
+  // Handle invalid JSON body syntax errors from express.json()
+  if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
+    return res.status(400).json({
+      success: false,
+      error: 'Invalid JSON syntax in request body.'
+    });
+  }
+
+  // Handle Mongoose CastError / ValidationError
+  if (err.name === 'CastError') {
+    return res.status(400).json({
+      success: false,
+      error: `Invalid identifier format for field '${err.path}'.`
+    });
+  }
+
+  if (err.name === 'ValidationError') {
+    const messages = Object.values(err.errors).map((e) => e.message);
+    return res.status(400).json({
+      success: false,
+      message: 'Database validation failed',
+      errors: messages
+    });
+  }
+
+  res.status(err.statusCode || 500).json({
+    success: false,
+    error: err.message || 'Internal Server Error'
+  });
+});
+
 // Connect to MongoDB Atlas, then start server
 async function startServer() {
   await connectDB();
