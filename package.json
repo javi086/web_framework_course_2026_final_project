@@ -1,0 +1,33 @@
+{
+  "name": "final_project_v3",
+  "version": "1.0.0",
+  "description": "**Student Name:** JOSE JAVIER SANTANA VERA   **Student ID:** N01753766   **Project Name:** AI Jobs Explorer API   **Date:** November 25, 2026   **GitHub Repository:** https://github.com/javi086/web_framework_course_2026_final_project **Jira Board:** https://javi086mx.atlassian.net/jira/software/projects/WC/boards/2?sprintStarted=true&filter=&groupBy=none",
+  "main": "routes.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/javi086/web_framework_course_2026_final_project.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/javi086/web_framework_course_2026_final_project/issues"
+  },
+  "homepage": "https://github.com/javi086/web_framework_course_2026_final_project#readme",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.4"
+  }
+}
