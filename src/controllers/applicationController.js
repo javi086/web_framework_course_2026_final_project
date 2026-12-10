@@ -4,10 +4,10 @@ const Job = require('../models/Job');
 
 const ALLOWED_STATUSES = ['saved', 'applied', 'interviewing', 'offer', 'rejected'];
 
-// GET /api/applications - List all saved applications
+// GET /api/applications - List only the logged-in user's saved applications
 exports.getAllApplications = async (req, res, next) => {
   try {
-    const applications = await Application.find().sort({ createdAt: -1 });
+    const applications = await Application.find({ ownerId: req.user.userId }).sort({ createdAt: -1 });
     res.status(200).json({
       success: true,
       count: applications.length,
@@ -18,7 +18,7 @@ exports.getAllApplications = async (req, res, next) => {
   }
 };
 
-// GET /api/applications/:id - Get a single saved application by MongoDB _id
+// GET /api/applications/:id - Get a single saved application (owner only)
 exports.getApplicationById = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -38,6 +38,14 @@ exports.getApplicationById = async (req, res, next) => {
       });
     }
 
+    // Ownership check: return 403 Forbidden if owned by a different user
+    if (!application.ownerId || application.ownerId.toString() !== req.user.userId) {
+      return res.status(403).json({
+        success: false,
+        error: 'Forbidden: You do not have permission to view this application.'
+      });
+    }
+
     res.status(200).json({
       success: true,
       data: application
@@ -47,7 +55,7 @@ exports.getApplicationById = async (req, res, next) => {
   }
 };
 
-// POST /api/applications - Create a new saved job application
+// POST /api/applications - Create a new saved job application owned by req.user.userId
 exports.createApplication = async (req, res, next) => {
   try {
     const { jobId, status, notes } = req.body;
@@ -81,10 +89,12 @@ exports.createApplication = async (req, res, next) => {
       });
     }
 
+    // Attach ownerId strictly from the verified JWT (never trust client body)
     const newApplication = await Application.create({
       jobId: jobId.trim(),
       status: status || 'saved',
-      notes: notes ? notes.trim() : ''
+      notes: notes ? notes.trim() : '',
+      ownerId: req.user.userId
     });
 
     res.status(201).json({
@@ -97,7 +107,7 @@ exports.createApplication = async (req, res, next) => {
   }
 };
 
-// PUT /api/applications/:id - Update status and/or notes of a saved application
+// PUT /api/applications/:id - Update status and/or notes (owner only)
 exports.updateApplication = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -131,22 +141,26 @@ exports.updateApplication = async (req, res, next) => {
       });
     }
 
-    const updates = {};
-    if (status !== undefined) updates.status = status;
-    if (notes !== undefined) updates.notes = notes.trim();
-
-    const updatedApplication = await Application.findByIdAndUpdate(
-      id,
-      updates,
-      { new: true, runValidators: true }
-    );
-
-    if (!updatedApplication) {
+    const application = await Application.findById(id);
+    if (!application) {
       return res.status(404).json({
         success: false,
         error: `Application '${id}' not found.`
       });
     }
+
+    // Ownership check: return 403 Forbidden if owned by a different user
+    if (!application.ownerId || application.ownerId.toString() !== req.user.userId) {
+      return res.status(403).json({
+        success: false,
+        error: 'Forbidden: You can only update your own applications.'
+      });
+    }
+
+    if (status !== undefined) application.status = status;
+    if (notes !== undefined) application.notes = notes.trim();
+
+    const updatedApplication = await application.save();
 
     res.status(200).json({
       success: true,
@@ -158,7 +172,7 @@ exports.updateApplication = async (req, res, next) => {
   }
 };
 
-// DELETE /api/applications/:id - Delete a saved application
+// DELETE /api/applications/:id - Delete a saved application (owner only)
 exports.deleteApplication = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -170,19 +184,28 @@ exports.deleteApplication = async (req, res, next) => {
       });
     }
 
-    const deletedApplication = await Application.findByIdAndDelete(id);
-
-    if (!deletedApplication) {
+    const application = await Application.findById(id);
+    if (!application) {
       return res.status(404).json({
         success: false,
         error: `Application '${id}' not found.`
       });
     }
 
+    // Ownership check: return 403 Forbidden if owned by a different user
+    if (!application.ownerId || application.ownerId.toString() !== req.user.userId) {
+      return res.status(403).json({
+        success: false,
+        error: 'Forbidden: You can only delete your own applications.'
+      });
+    }
+
+    await application.deleteOne();
+
     res.status(200).json({
       success: true,
       message: 'Application deleted successfully.',
-      data: deletedApplication
+      data: application
     });
   } catch (error) {
     next(error);

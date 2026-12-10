@@ -4,6 +4,8 @@ const router = express.Router();
 
 const jobController = require('../controllers/jobController');
 const applicationController = require('../controllers/applicationController');
+const authController = require('../controllers/authController');
+const { protect } = require('../middleware/authMiddleware');
 
 // GET /api/health - Verify API and MongoDB Atlas status
 router.get('/health', (req, res) => {
@@ -18,21 +20,26 @@ router.get('/health', (req, res) => {
   res.status(dbState === 1 ? 200 : 503).json({
     success: dbState === 1,
     service: 'AI Jobs Explorer API',
-    phase: 'Phase 2 - Full CRUD, Pagination, Filtering, Sorting & Validation',
+    phase: 'Phase 3 - Authentication & Ownership Security',
     database: states[dbState] || 'unknown',
     timestamp: new Date().toISOString()
   });
 });
 
+// Auth Routes (Public register/login + Protected /me)
+router.post('/auth/register', authController.register);
+router.post('/auth/login', authController.login);
+router.get('/auth/me', protect, authController.getMe);
+
 // Jobs Routes (Public Read with Pagination, Filtering, and Sorting)
 router.get('/jobs', jobController.getJobs);
 router.get('/jobs/:id', jobController.getJobById);
 
-// Applications Routes (Full Persistent CRUD + Validation)
-router.get('/applications', applicationController.getAllApplications);
-router.get('/applications/:id', applicationController.getApplicationById);
-router.post('/applications', applicationController.createApplication);
-router.put('/applications/:id', applicationController.updateApplication);
-router.delete('/applications/:id', applicationController.deleteApplication);
+// Applications Routes (Protected with JWT + Owner Authorization)
+router.get('/applications', protect, applicationController.getAllApplications);
+router.get('/applications/:id', protect, applicationController.getApplicationById);
+router.post('/applications', protect, applicationController.createApplication);
+router.put('/applications/:id', protect, applicationController.updateApplication);
+router.delete('/applications/:id', protect, applicationController.deleteApplication);
 
 module.exports = router;

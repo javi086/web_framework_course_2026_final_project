@@ -1,5 +1,5 @@
 /******************************************************************************
-* ITE5315 - Final Project (Phase 1)
+* ITE5315 - Final Project (Phase 3 & 4 - Vercel Ready)
 * I declare that this assignment is my own work in accordance with Humber
 * Academic Policy. No part of this assignment has been copied manually or
 * electronically from any other source, including websites, or distributed
@@ -9,7 +9,7 @@
 * brainstorming, but the submitted work must be customized to my selected
 * dataset and I must be able to explain the code and design decisions.
 *
-* Name: JOSE JAVIER SANTANA VERA  Student ID: N01753766  Date: NOV/25/26
+* Name: JOSE JAVIER SANTANA VERA  Student ID: N01753766  Date: DEC/10/26
 ******************************************************************************/
 
 require('dotenv').config();
@@ -22,7 +22,7 @@ const routes = require('./routes');
 const app = express();
 const PORT = process.env.PORT || 5500;
 
-// Configure EJS as the view engine (from Assignment 2)
+// Configure EJS as the view engine
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
@@ -42,10 +42,24 @@ app.use(requestLogger);
 // Formatting for JSON responses
 app.set('json spaces', 2);
 
-// Mount Phase 1 MongoDB Atlas API routes FIRST
+// Ensure MongoDB Atlas is connected before handling /api/* requests (serverless-safe)
+app.use('/api', async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error('Database connection error:', error.message);
+    res.status(503).json({
+      success: false,
+      error: 'Database service unavailable. Please verify MONGO_URI and Atlas Network Access.'
+    });
+  }
+});
+
+// Mount MongoDB Atlas REST API routes
 app.use('/api', apiRoutes);
 
-// Mount existing Assignment 2 routes
+// Mount existing Assignment 2 web routes
 app.use('/', routes);
 
 // 404 Handler for unmatched /api/* endpoints
@@ -60,7 +74,6 @@ app.use('/api', (req, res) => {
 app.use((err, req, res, next) => {
   console.error('Server Error:', err.message);
 
-  // Handle invalid JSON body syntax errors from express.json()
   if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
     return res.status(400).json({
       success: false,
@@ -68,7 +81,6 @@ app.use((err, req, res, next) => {
     });
   }
 
-  // Handle Mongoose CastError / ValidationError
   if (err.name === 'CastError') {
     return res.status(400).json({
       success: false,
@@ -91,12 +103,18 @@ app.use((err, req, res, next) => {
   });
 });
 
-// Connect to MongoDB Atlas, then start server
-async function startServer() {
-  await connectDB();
-  app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
-  });
+// Run local HTTP listener only when executed directly (not when imported by Vercel)
+if (require.main === module) {
+  connectDB()
+    .then(() => {
+      app.listen(PORT, () => {
+        console.log(`Server running at http://localhost:${PORT}`);
+      });
+    })
+    .catch((err) => {
+      console.error('Startup DB connection failed:', err.message);
+      process.exit(1);
+    });
 }
 
-startServer();
+module.exports = app;
