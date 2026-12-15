@@ -26,7 +26,7 @@
 
     <!-- Available Routes Card -->
     <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-      <h2 class="text-lg font-semibold text-slate-900 mb-4">Available Web &amp; Dataset Routes</h2>
+      <h2 class="text-lg font-semibold text-slate-900 mb-4">Quick Navigation</h2>
       <div class="grid sm:grid-cols-3 gap-3">
         <a href="/data" class="flex flex-col p-3.5 rounded-lg border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 transition">
           <span class="font-medium text-indigo-600">View All Data</span>
@@ -39,18 +39,6 @@
         <a href="/random" class="flex flex-col p-3.5 rounded-lg border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 transition">
           <span class="font-medium text-indigo-600">Random Record</span>
           <span class="text-xs text-slate-500 font-mono mt-1">/random</span>
-        </a>
-        <a href="/table" class="flex flex-col p-3.5 rounded-lg border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 transition">
-          <span class="font-medium text-indigo-600">EJS Table View</span>
-          <span class="text-xs text-slate-500 font-mono mt-1">/table</span>
-        </a>
-        <a href="/categories" class="flex flex-col p-3.5 rounded-lg border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 transition">
-          <span class="font-medium text-indigo-600">Job Categories</span>
-          <span class="text-xs text-slate-500 font-mono mt-1">/categories</span>
-        </a>
-        <a href="/add" class="flex flex-col p-3.5 rounded-lg border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 transition">
-          <span class="font-medium text-indigo-600">Add Job Form</span>
-          <span class="text-xs text-slate-500 font-mono mt-1">/add</span>
         </a>
       </div>
     </section>
@@ -110,23 +98,114 @@
 
     </div>
 
-    <!-- REST API Endpoints Showcase (Phases 1–3) -->
+    <!-- All Project Endpoints Reference -->
     <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-4">
         <div>
-          <h2 class="text-lg font-semibold text-slate-900">REST API Endpoints Reference</h2>
+          <h2 class="text-lg font-semibold text-slate-900">Complete Project Endpoints Showcase</h2>
           <p class="text-sm text-slate-500 mt-0.5">
-            Public <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">GET</code> routes can be opened directly; protected &amp; write routes are tested in Postman.
+            Public <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">GET</code> routes can be clicked directly; write &amp; protected routes are tested in Postman.
           </p>
         </div>
         <span class="inline-flex items-center self-start sm:self-center px-2.5 py-1 text-xs font-medium bg-emerald-50 text-emerald-700 rounded-full border border-emerald-200">
-          MongoDB Atlas + JWT
+          JSON Dataset + Atlas + JWT
         </span>
+      </div>
+
+      <!-- Initial Dataset & Web Endpoints (Assignments 1 & 2) -->
+      <div class="space-y-2.5">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Initial Web Pages &amp; JSON Dataset Endpoints</h3>
+        <div class="divide-y divide-slate-100 border border-slate-200 rounded-lg overflow-hidden text-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-white hover:bg-slate-50">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-100 text-emerald-800 font-mono">GET</span>
+              <a href="/" class="font-mono text-indigo-600 hover:underline font-medium">/</a>
+            </div>
+            <span class="text-slate-500 text-xs sm:text-sm">Home page with navigation, search &amp; filter forms</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-white hover:bg-slate-50">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-100 text-emerald-800 font-mono">GET</span>
+              <a href="/about" class="font-mono text-indigo-600 hover:underline font-medium">/about</a>
+            </div>
+            <span class="text-slate-500 text-xs sm:text-sm">About page with project &amp; dataset background</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-white hover:bg-slate-50">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-100 text-emerald-800 font-mono">GET</span>
+              <a href="/table" class="font-mono text-indigo-600 hover:underline font-medium">/table</a>
+            </div>
+            <span class="text-slate-500 text-xs sm:text-sm">Render full jobs table using EJS template engine</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-white hover:bg-slate-50">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-100 text-emerald-800 font-mono">GET</span>
+              <a href="/table_in_js" class="font-mono text-indigo-600 hover:underline font-medium">/table_in_js</a>
+            </div>
+            <span class="text-slate-500 text-xs sm:text-sm">Render HTML jobs table built manually in JavaScript</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-white hover:bg-slate-50">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-100 text-emerald-800 font-mono">GET</span>
+              <a href="/add" class="font-mono text-indigo-600 hover:underline font-medium">/add</a>
+            </div>
+            <span class="text-slate-500 text-xs sm:text-sm">Open HTML form to add a new job posting</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-white">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 text-xs font-bold rounded bg-amber-100 text-amber-800 font-mono">POST</span>
+              <code class="font-mono text-slate-800 font-medium">/add</code>
+            </div>
+            <span class="text-slate-500 text-xs sm:text-sm">Validate &amp; add new job record to session dataset</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-white hover:bg-slate-50">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-100 text-emerald-800 font-mono">GET</span>
+              <a href="/data" class="font-mono text-indigo-600 hover:underline font-medium">/data</a>
+            </div>
+            <span class="text-slate-500 text-xs sm:text-sm">Load all enriched JSON dataset records</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-white hover:bg-slate-50">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-100 text-emerald-800 font-mono">GET</span>
+              <a href="/data/AIJOB0001" class="font-mono text-indigo-600 hover:underline font-medium">/data/:id</a>
+            </div>
+            <span class="text-slate-500 text-xs sm:text-sm">Find single JSON record by job ID (e.g. AIJOB0001)</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-white hover:bg-slate-50">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-100 text-emerald-800 font-mono">GET</span>
+              <a href="/search?keyword=Python" class="font-mono text-indigo-600 hover:underline font-medium">/search?keyword=...</a>
+            </div>
+            <span class="text-slate-500 text-xs sm:text-sm">Search dataset by job title or required skills</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-white hover:bg-slate-50">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-100 text-emerald-800 font-mono">GET</span>
+              <a href="/filter?category=AI%20Engineering" class="font-mono text-indigo-600 hover:underline font-medium">/filter?category=...</a>
+            </div>
+            <span class="text-slate-500 text-xs sm:text-sm">Filter dataset by exact job category</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-white hover:bg-slate-50">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-100 text-emerald-800 font-mono">GET</span>
+              <a href="/categories" class="font-mono text-indigo-600 hover:underline font-medium">/categories</a>
+            </div>
+            <span class="text-slate-500 text-xs sm:text-sm">Summary count of jobs grouped by category</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-white hover:bg-slate-50">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-100 text-emerald-800 font-mono">GET</span>
+              <a href="/random" class="font-mono text-indigo-600 hover:underline font-medium">/random</a>
+            </div>
+            <span class="text-slate-500 text-xs sm:text-sm">Retrieve one random job record from dataset</span>
+          </div>
+        </div>
       </div>
 
       <!-- System & Public Jobs -->
       <div class="space-y-2.5">
-        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">System &amp; Public Jobs</h3>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">System &amp; Public Jobs (MongoDB Atlas)</h3>
         <div class="divide-y divide-slate-100 border border-slate-200 rounded-lg overflow-hidden text-sm">
           <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-white hover:bg-slate-50">
             <div class="flex items-center gap-2.5">
