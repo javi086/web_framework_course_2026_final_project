@@ -259,6 +259,15 @@ router.get('/categories', (req, res) => {
     }
 });
 
+// Random Record Route
+router.get('/random', (req, res) => {
+  if (!dataset || dataset.length === 0) {
+    return res.status(404).json({ error: 'Dataset is empty.' });
+  }
+  const randomIndex = Math.floor(Math.random() * dataset.length);
+  res.json(dataset[randomIndex]);
+});
+
 // 404 Handler for invalid routes inside router
 router.use((req, res) => {
     res.status(404).json({ error: '404 - Route not found. Please check your URL.' });
