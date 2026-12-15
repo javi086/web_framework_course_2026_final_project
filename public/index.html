@@ -26,7 +26,7 @@
 
     <!-- Available Routes Card -->
     <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-      <h2 class="text-lg font-semibold text-slate-900 mb-4">Available Routes</h2>
+      <h2 class="text-lg font-semibold text-slate-900 mb-4">Available Web &amp; Dataset Routes</h2>
       <div class="grid sm:grid-cols-3 gap-3">
         <a href="/data" class="flex flex-col p-3.5 rounded-lg border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 transition">
           <span class="font-medium text-indigo-600">View All Data</span>
@@ -39,6 +39,18 @@
         <a href="/random" class="flex flex-col p-3.5 rounded-lg border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 transition">
           <span class="font-medium text-indigo-600">Random Record</span>
           <span class="text-xs text-slate-500 font-mono mt-1">/random</span>
+        </a>
+        <a href="/table" class="flex flex-col p-3.5 rounded-lg border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 transition">
+          <span class="font-medium text-indigo-600">EJS Table View</span>
+          <span class="text-xs text-slate-500 font-mono mt-1">/table</span>
+        </a>
+        <a href="/categories" class="flex flex-col p-3.5 rounded-lg border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 transition">
+          <span class="font-medium text-indigo-600">Job Categories</span>
+          <span class="text-xs text-slate-500 font-mono mt-1">/categories</span>
+        </a>
+        <a href="/add" class="flex flex-col p-3.5 rounded-lg border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 transition">
+          <span class="font-medium text-indigo-600">Add Job Form</span>
+          <span class="text-xs text-slate-500 font-mono mt-1">/add</span>
         </a>
       </div>
     </section>
@@ -97,6 +109,121 @@
       </section>
 
     </div>
+
+    <!-- REST API Endpoints Showcase (Phases 1–3) -->
+    <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-4">
+        <div>
+          <h2 class="text-lg font-semibold text-slate-900">REST API Endpoints Reference</h2>
+          <p class="text-sm text-slate-500 mt-0.5">
+            Public <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">GET</code> routes can be opened directly; protected &amp; write routes are tested in Postman.
+          </p>
+        </div>
+        <span class="inline-flex items-center self-start sm:self-center px-2.5 py-1 text-xs font-medium bg-emerald-50 text-emerald-700 rounded-full border border-emerald-200">
+          MongoDB Atlas + JWT
+        </span>
+      </div>
+
+      <!-- System & Public Jobs -->
+      <div class="space-y-2.5">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">System &amp; Public Jobs</h3>
+        <div class="divide-y divide-slate-100 border border-slate-200 rounded-lg overflow-hidden text-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-white hover:bg-slate-50">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-100 text-emerald-800 font-mono">GET</span>
+              <a href="/api/health" class="font-mono text-indigo-600 hover:underline font-medium">/api/health</a>
+            </div>
+            <span class="text-slate-500 text-xs sm:text-sm">Check server &amp; MongoDB connection</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-white hover:bg-slate-50">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-100 text-emerald-800 font-mono">GET</span>
+              <a href="/api/jobs?limit=5" class="font-mono text-indigo-600 hover:underline font-medium">/api/jobs</a>
+            </div>
+            <span class="text-slate-500 text-xs sm:text-sm">Browse jobs (supports filter, search, sort &amp; pagination)</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-white hover:bg-slate-50">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-100 text-emerald-800 font-mono">GET</span>
+              <a href="/api/jobs/AIJOB0001" class="font-mono text-indigo-600 hover:underline font-medium">/api/jobs/:id</a>
+            </div>
+            <span class="text-slate-500 text-xs sm:text-sm">View full details for a single job</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Authentication -->
+      <div class="space-y-2.5">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">User Authentication</h3>
+        <div class="divide-y divide-slate-100 border border-slate-200 rounded-lg overflow-hidden text-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-white">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 text-xs font-bold rounded bg-amber-100 text-amber-800 font-mono">POST</span>
+              <code class="font-mono text-slate-800 font-medium">/api/auth/register</code>
+            </div>
+            <span class="text-slate-500 text-xs sm:text-sm">Create account &amp; issue JWT pass</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-white">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 text-xs font-bold rounded bg-amber-100 text-amber-800 font-mono">POST</span>
+              <code class="font-mono text-slate-800 font-medium">/api/auth/login</code>
+            </div>
+            <span class="text-slate-500 text-xs sm:text-sm">Verify credentials &amp; receive Bearer token</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-white">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-100 text-emerald-800 font-mono">GET</span>
+              <code class="font-mono text-slate-800 font-medium">/api/auth/me</code>
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600">JWT Required</span>
+            </div>
+            <span class="text-slate-500 text-xs sm:text-sm">View logged-in user profile</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Private Saved Applications -->
+      <div class="space-y-2.5">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Saved Applications (JWT + Owner Security)</h3>
+        <div class="divide-y divide-slate-100 border border-slate-200 rounded-lg overflow-hidden text-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-white">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-100 text-emerald-800 font-mono">GET</span>
+              <code class="font-mono text-slate-800 font-medium">/api/applications</code>
+            </div>
+            <span class="text-slate-500 text-xs sm:text-sm">List logged-in user's saved applications</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-white">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-100 text-emerald-800 font-mono">GET</span>
+              <code class="font-mono text-slate-800 font-medium">/api/applications/:id</code>
+            </div>
+            <span class="text-slate-500 text-xs sm:text-sm">View single saved application (owner only)</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-white">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 text-xs font-bold rounded bg-amber-100 text-amber-800 font-mono">POST</span>
+              <code class="font-mono text-slate-800 font-medium">/api/applications</code>
+            </div>
+            <span class="text-slate-500 text-xs sm:text-sm">Save a new job application to Atlas</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-white">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 text-xs font-bold rounded bg-sky-100 text-sky-800 font-mono">PUT</span>
+              <code class="font-mono text-slate-800 font-medium">/api/applications/:id</code>
+            </div>
+            <span class="text-slate-500 text-xs sm:text-sm">Update application status &amp; notes (owner only)</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-white">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 text-xs font-bold rounded bg-rose-100 text-rose-800 font-mono">DELETE</span>
+              <code class="font-mono text-slate-800 font-medium">/api/applications/:id</code>
+            </div>
+            <span class="text-slate-500 text-xs sm:text-sm">Remove saved application (owner only)</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
 
   </div>
 </body>
