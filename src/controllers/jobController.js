@@ -10,6 +10,11 @@ const ALLOWED_SORT_FIELDS = [
   'createdAt'
 ];
 
+// Helper to escape special regex characters like (, ), and +
+function escapeRegex(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 // GET /api/jobs - List jobs with combined filtering, sorting, and pagination
 exports.getJobs = async (req, res, next) => {
   try {
@@ -53,15 +58,15 @@ exports.getJobs = async (req, res, next) => {
     const filter = {};
 
     if (job_category) {
-      filter.job_category = { $regex: new RegExp(`^${job_category.trim()}$`, 'i') };
+      filter.job_category = { $regex: new RegExp(`^${escapeRegex(job_category.trim())}$`, 'i') };
     }
 
     if (experience_level) {
-      filter.experience_level = { $regex: new RegExp(`^${experience_level.trim()}$`, 'i') };
+      filter.experience_level = { $regex: new RegExp(`^${escapeRegex(experience_level.trim())}$`, 'i') };
     }
 
     if (search && search.trim() !== '') {
-      const regex = new RegExp(search.trim(), 'i');
+      const regex = new RegExp(escapeRegex(search.trim()), 'i');
       filter.$or = [
         { job_title: regex },
         { required_skills: regex }

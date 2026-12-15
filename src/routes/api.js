@@ -26,16 +26,16 @@ router.get('/health', (req, res) => {
   });
 });
 
-// Auth Routes (Public register/login + Protected /me)
+// These are my auth routes (Public register/login + Protected /me)
 router.post('/auth/register', authController.register);
 router.post('/auth/login', authController.login);
 router.get('/auth/me', protect, authController.getMe);
 
-// Jobs Routes (Public Read with Pagination, Filtering, and Sorting)
+// These are my jobs routes (Public Read with Pagination, Filtering, and Sorting)
 router.get('/jobs', jobController.getJobs);
-router.get('/jobs/:id', jobController.getJobById);
+router.get('/jobs/:id'  , jobController.getJobById);
 
-// Applications Routes (Protected with JWT + Owner Authorization)
+// These are my applications routes (Protected with JWT + Owner Authorization)
 router.get('/applications', protect, applicationController.getAllApplications);
 router.get('/applications/:id', protect, applicationController.getApplicationById);
 router.post('/applications', protect, applicationController.createApplication);
